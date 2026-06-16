@@ -1,0 +1,186 @@
+<!--
+  ScaleCraft Agency — Thank You Page
+  ─────────────────────────────────────────────────────────────
+  Shown after a Cal.com booking is confirmed.
+  No nav. No footer. No CTA. Just the card.
+
+  Built by IOX Solutions
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You're booked — ScaleCraft Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:   #1A1A2E;
+      --accent: #0066FF;
+      --ice:    #E8F0FF;
+      --white:  #FFFFFF;
+      --slate:  #0A0A14;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--slate);
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    /* ─── CARD ─── */
+    .card {
+      background: var(--navy);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 56px 52px 48px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      animation: card-in 0.55s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+    }
+
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0)    scale(1);    }
+    }
+
+    /* ─── CHECKMARK SVG ─── */
+    .check-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .check-circle {
+      stroke-dasharray: 188.5;
+      stroke-dashoffset: 188.5;
+      animation: draw-circle 0.7s ease forwards 0.25s;
+    }
+    @keyframes draw-circle {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .check-tick {
+      stroke-dasharray: 34;
+      stroke-dashoffset: 34;
+      animation: draw-tick 0.35s ease forwards 0.85s;
+    }
+    @keyframes draw-tick {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* ─── TYPOGRAPHY ─── */
+    h1 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 40px;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .sub {
+      font-size: 18px;
+      color: var(--ice);
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    /* ─── PREP LINES ─── */
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin-bottom: 24px;
+    }
+
+    .prep {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .prep p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+
+    /* ─── SMALL TEXT ─── */
+    .note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.65;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 20px;
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 480px) {
+      .card { padding: 40px 28px 36px; }
+      h1 { font-size: 32px; }
+      .sub { font-size: 16px; }
+      .prep p { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <div class="check-wrap">
+      <svg width="72" height="72" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle
+          class="check-circle"
+          cx="32" cy="32" r="30"
+          stroke="#0066FF" stroke-width="2.5"
+        />
+        <path
+          class="check-tick"
+          d="M20 32L28 40L44 24"
+          stroke="#0066FF" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+
+    <h1>You're booked.</h1>
+
+    <p class="sub">
+      Check your email for the confirmation and call link.<br>
+      We'll see you then.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="prep">
+      <p>Come ready to talk about your current booking situation.</p>
+      <p>We'll tell you straight if it's a fit.</p>
+      <p>15 minutes. No pitch. Just real talk.</p>
+    </div>
+
+    <p class="note">
+      While you wait — if you have a question, reply to the<br>
+      confirmation email.
+    </p>
+
+  </div>
+
+</body>
+</html>

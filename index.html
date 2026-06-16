@@ -1,0 +1,773 @@
+<!--
+  ScaleCraft Agency Landing Page
+  ─────────────────────────────────────────────────────────────
+  ✏  Replace YOUR_CAL_LINK_HERE with your Cal.com / Calendly URL
+
+  Logo paths (Logo/ folder is inside Website/):
+    ./Logo/logo_light-removebg.png  → nav (white bg)
+    ./Logo/logo_dark-removebg.png   → footer (dark bg)
+    ./Logo/logo_acsent-removebg.png → email headers / social posts
+
+  Built by IOX Solutions
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScaleCraft Agency gets HVAC companies 10 booked appointments in 30 days — guaranteed. We set up ads, instant follow-up, and calendar booking. You just show up.">
+  <title>ScaleCraft Agency — 10 Booked Appointments in 30 Days. Guaranteed.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:       #1A1A2E;
+      --accent:     #0066FF;
+      --accent-dk:  #0052CC;
+      --ice:        #E8F0FF;
+      --white:      #FFFFFF;
+      --slate:      #0A0A14;
+      --muted:      #8899AA;
+      --border:     #DDE3EE;
+      --green:      #00B87A;
+      --red-bg:     rgba(220,50,50,0.06);
+      --red-border: rgba(220,50,50,0.15);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .fu {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fu.vis { opacity: 1; transform: translateY(0); }
+    .fu.d1 { transition-delay: 0.10s; }
+    .fu.d2 { transition-delay: 0.20s; }
+    .fu.d3 { transition-delay: 0.30s; }
+    .fu.d4 { transition-delay: 0.40s; }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: sticky; top: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      height: 66px;
+      padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      z-index: 200;
+      transition: box-shadow 0.25s;
+    }
+    .nav.scrolled { box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+    .nav-logo { display: block; width: 210px; height: 38px; object-fit: cover; object-position: 50% 50%; }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'Inter', sans-serif; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer;
+      border-radius: 8px; line-height: 1;
+      transition: background 0.18s, box-shadow 0.18s, transform 0.12s;
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-nav {
+      font-size: 15px; padding: 11px 24px;
+      background: var(--accent); color: var(--white);
+    }
+    .btn-nav:hover { background: var(--accent-dk); }
+
+    .btn-hero {
+      font-size: 18px; padding: 17px 46px;
+      background: var(--accent); color: var(--white);
+      animation: pulse 2.8s ease infinite;
+    }
+    .btn-hero:hover { background: var(--accent-dk); animation: none; box-shadow: 0 8px 28px rgba(0,102,255,0.38); }
+
+    .btn-cta {
+      font-size: 18px; padding: 18px 54px;
+      background: var(--accent); color: var(--white);
+      box-shadow: 0 8px 30px rgba(0,102,255,0.36);
+      position: relative; overflow: hidden;
+    }
+    .btn-cta:hover { background: var(--accent-dk); box-shadow: 0 12px 40px rgba(0,102,255,0.46); }
+    .btn-cta::after {
+      content: ''; position: absolute; top: 0; left: -120%;
+      width: 55%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      animation: shimmer 3.2s ease-in-out infinite 2s;
+    }
+
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0   rgba(0,102,255,.45); }
+      60%  { box-shadow: 0 0 0 16px rgba(0,102,255,0);  }
+      100% { box-shadow: 0 0 0 0   rgba(0,102,255,0);   }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--navy); color: var(--white);
+      padding: 88px 24px 100px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero > *:not(.particles) { position: relative; z-index: 1; }
+    .urgency-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(0,102,255,.14); border: 1px solid rgba(0,102,255,.32);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: 13px; color: #7ABAFF; letter-spacing: .3px;
+      margin-bottom: 22px;
+    }
+    .urgency-chip::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: #7ABAFF; flex-shrink: 0;
+      animation: blink 1.5s ease infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+    .eyebrow {
+      font-size: 12px; font-weight: 500; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 16px; display: block;
+    }
+    .hero h1 {
+      font-family: 'Inter', sans-serif; font-weight: 900;
+      font-size: 64px; line-height: 1.07; letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+    .hero-sub {
+      font-size: 20px; color: var(--ice); max-width: 560px;
+      margin: 0 auto 34px; line-height: 1.65;
+    }
+    .hero-trust {
+      margin-top: 16px; font-size: 14px; color: rgba(255,255,255,.45);
+    }
+
+    /* ─── RESULT STRIP ─── */
+    .result-strip {
+      background: #F4F7FF;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 14px 24px; text-align: center;
+    }
+    .result-strip p { font-size: 14px; color: var(--muted); }
+    .result-strip strong { color: var(--navy); font-weight: 500; }
+    .tag {
+      display: inline-block; background: rgba(0,184,122,.12); color: var(--green);
+      border-radius: 4px; padding: 2px 9px; font-size: 12px; font-weight: 600;
+      margin-right: 6px; vertical-align: middle;
+    }
+
+    /* ─── SOCIAL PROOF BAR ─── */
+    .social-proof {
+      background: var(--white);
+      padding: 52px 24px;
+    }
+    .stats {
+      display: flex; justify-content: center; align-items: center;
+      max-width: 860px; margin: 0 auto;
+    }
+    .stat { flex: 1; text-align: center; padding: 0 32px; }
+    .stat + .stat { border-left: 1px solid var(--border); }
+    .stat-number {
+      font-family: 'Inter', sans-serif; font-weight: 900;
+      font-size: 40px; color: var(--navy); line-height: 1; margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 12px; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 1.5px;
+    }
+
+    /* ─── TESTIMONIAL ─── */
+    .testimonial-wrap {
+      background: var(--navy); padding: 68px 24px;
+    }
+    .testimonial-inner {
+      max-width: 800px; margin: 0 auto; text-align: center;
+    }
+    .quote-glyph {
+      font-family: Georgia, serif; font-size: 80px; line-height: .6;
+      color: var(--accent); display: block; margin-bottom: 22px;
+    }
+    .testimonial-text {
+      font-family: 'Inter', sans-serif; font-weight: 700;
+      font-size: 24px; color: var(--white); line-height: 1.45; margin-bottom: 28px;
+    }
+    .testimonial-meta {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+    }
+    .avatar {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(0,102,255,.22); border: 2px solid rgba(0,102,255,.4);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Inter', sans-serif; font-weight: 900; font-size: 15px; color: #7ABAFF;
+    }
+    .t-name {
+      font-family: 'Inter', sans-serif; font-weight: 700;
+      font-size: 15px; color: var(--white); text-align: left;
+    }
+    .t-co { font-size: 13px; color: var(--muted); text-align: left; }
+    .result-badge {
+      margin-left: auto;
+      background: rgba(0,184,122,.16); border: 1px solid rgba(0,184,122,.3);
+      border-radius: 6px; padding: 5px 12px;
+      font-size: 13px; font-weight: 600; color: #4DD9A0;
+    }
+
+    /* ─── SECTION WRAPPER ─── */
+    .sw { max-width: 1100px; margin: 0 auto; padding: 80px 24px; }
+
+    .sec-label {
+      display: block; font-size: 11px; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px;
+    }
+    .sec-h2 {
+      font-family: 'Inter', sans-serif; font-weight: 700;
+      font-size: 36px; color: var(--navy);
+      margin-bottom: 44px; letter-spacing: -.5px; line-height: 1.2;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .steps {
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: start; margin-bottom: 32px;
+    }
+    .step-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 28px 24px;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .step-card:hover {
+      border-color: rgba(0,102,255,.28);
+      box-shadow: 0 6px 24px rgba(0,102,255,.09);
+      transform: translateY(-4px);
+    }
+    .step-arr {
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 30px 10px 0;
+      font-family: 'Inter', sans-serif; font-weight: 700;
+      font-size: 20px; color: var(--accent); opacity: .55;
+    }
+    .step-num {
+      font-family: 'Inter', sans-serif; font-weight: 900;
+      font-size: 44px; color: var(--accent); line-height: 1; margin-bottom: 10px;
+    }
+    .step-title {
+      font-family: 'Inter', sans-serif; font-weight: 700;
+      font-size: 17px; color: var(--navy); margin-bottom: 8px;
+    }
+    .step-body { font-size: 15px; color: var(--muted); line-height: 1.65; }
+
+    .callout-bar {
+      background: var(--navy); color: var(--white);
+      border-radius: 10px; padding: 22px 36px;
+      font-size: 16px; text-align: center; line-height: 1.7;
+    }
+    .callout-bar strong { color: #7ABAFF; }
+
+    /* ─── THE OFFER ─── */
+    .offer-section { background: var(--ice); padding: 80px 24px; }
+    .offer-inner { max-width: 1100px; margin: 0 auto; }
+    .offer-section .sec-h2 { font-weight: 900; font-size: 40px; }
+
+    .offer-cards {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 24px; margin-bottom: 44px;
+    }
+    .offer-card { border-radius: 10px; padding: 40px; position: relative; transition: transform .22s, box-shadow .22s; }
+    .offer-free { background: var(--white); border: 1px solid var(--border); }
+    .offer-paid {
+      background: var(--navy);
+      border: 2px solid rgba(0,102,255,.5);
+    }
+    .offer-free:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+    .offer-paid:hover  { transform: translateY(-5px); box-shadow: 0 10px 32px rgba(0,102,255,.22); }
+    .card-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: var(--white);
+      font-family: 'Inter', sans-serif; font-weight: 700;
+      font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 100px; white-space: nowrap;
+    }
+    .o-price {
+      font-family: 'Inter', sans-serif; font-weight: 900;
+      font-size: 52px; line-height: 1; margin-bottom: 4px;
+    }
+    .o-price-dark { color: var(--navy); }
+    .o-price-light { color: var(--white); }
+    .o-mo { font-size: 20px; font-weight: 400; }
+    .o-mo-light { color: var(--ice); }
+    .o-sub { font-size: 14px; margin-bottom: 28px; }
+    .o-sub-muted { color: var(--muted); }
+    .o-sub-ice { color: var(--ice); }
+    .o-list { list-style: none; }
+    .o-list li {
+      font-size: 15px; line-height: 1.5;
+      margin-bottom: 12px; display: flex; align-items: flex-start; gap: 9px;
+    }
+    .o-list-dark li { color: var(--navy); }
+    .o-list-light li { color: var(--white); }
+    .ck { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .ck-light { color: #7ABAFF; }
+
+    .guarantee-box {
+      max-width: 640px; margin: 0 auto; text-align: center;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 36px 40px;
+    }
+    .g-icon { font-size: 34px; margin-bottom: 10px; }
+    .guarantee-box h3 {
+      font-family: 'Inter', sans-serif; font-weight: 700;
+      font-size: 22px; color: var(--navy); margin-bottom: 8px;
+    }
+    .guarantee-box p { font-size: 15px; color: var(--muted); line-height: 1.65; }
+
+    /* ─── WHO IT'S FOR ─── */
+    .who-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px 48px; margin-bottom: 28px;
+    }
+    .who-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 16px; color: var(--navy); line-height: 1.5;
+    }
+    .not-for {
+      background: var(--red-bg); border: 1px solid var(--red-border);
+      border-radius: 8px; padding: 16px 20px;
+      font-size: 15px; color: var(--navy); line-height: 1.65;
+    }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--navy); padding: 100px 24px 90px; text-align: center;
+    }
+    .cta-section h2 {
+      font-family: 'Inter', sans-serif; font-weight: 900;
+      font-size: 52px; color: var(--white);
+      margin-bottom: 14px; letter-spacing: -1px; line-height: 1.08;
+    }
+    .cta-sub {
+      font-size: 18px; color: var(--ice); max-width: 520px;
+      margin: 0 auto 16px; line-height: 1.65;
+    }
+    .scarcity {
+      font-family: 'Inter', sans-serif; font-weight: 700;
+      font-size: 13px; color: #7ABAFF;
+      text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 30px;
+    }
+    .reassurances {
+      font-size: 13px; color: rgba(232,240,255,.5); margin-top: 20px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--slate); border-top: 1px solid rgba(255,255,255,.07); }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      padding: 26px 40px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .footer-logo { display: block; width: 110px; height: 36px; object-fit: cover; object-position: 50% 88%; }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,.35); flex: 1; text-align: center; }
+    .footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .footer-domain { font-size: 13px; color: var(--accent); text-decoration: none; }
+    .footer-domain:hover { text-decoration: underline; }
+    .footer-credit { font-size: 11px; color: rgba(255,255,255,.22); }
+    .footer-credit a { color: rgba(255,255,255,.38); text-decoration: none; }
+    .footer-credit a:hover { color: rgba(255,255,255,.6); }
+
+    /* ─── PARTICLES ─── */
+    .particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .particle {
+      position: absolute; bottom: -8px; border-radius: 50%;
+      background: rgba(0,102,255,.28); animation: rise linear infinite;
+    }
+    .particle:nth-child(1) { width:4px; height:4px; left:9%;  animation-duration:9s;  animation-delay:0s;   }
+    .particle:nth-child(2) { width:3px; height:3px; left:18%; animation-duration:13s; animation-delay:2.5s; }
+    .particle:nth-child(3) { width:5px; height:5px; left:31%; animation-duration:10s; animation-delay:5s;   }
+    .particle:nth-child(4) { width:3px; height:3px; left:47%; animation-duration:14s; animation-delay:1s;   }
+    .particle:nth-child(5) { width:4px; height:4px; left:62%; animation-duration:11s; animation-delay:3.5s; }
+    .particle:nth-child(6) { width:6px; height:6px; left:73%; animation-duration:8s;  animation-delay:6.5s; }
+    .particle:nth-child(7) { width:3px; height:3px; left:83%; animation-duration:12s; animation-delay:4s;   }
+    .particle:nth-child(8) { width:4px; height:4px; left:93%; animation-duration:15s; animation-delay:2s;   }
+    @keyframes rise {
+      0%   { transform: translateY(0) translateX(0);       opacity: 0;  }
+      8%   { opacity: .7; }
+      92%  { opacity: .2; }
+      100% { transform: translateY(-540px) translateX(18px); opacity: 0; }
+    }
+    @keyframes shimmer {
+      0%, 35% { left: -120%; }
+      100%    { left: 130%;  }
+    }
+
+    /* ─── SCROLL PROGRESS BAR ─── */
+    .scroll-bar {
+      position: fixed; top: 0; left: 0;
+      height: 3px; width: 0%;
+      background: var(--accent);
+      z-index: 9999; pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* ─── HERO HEADLINE UNDERLINE SWEEP ─── */
+    .hero-hl { display: inline; position: relative; white-space: nowrap; }
+    .hero-hl::after {
+      content: '';
+      position: absolute; bottom: -6px; left: 0;
+      height: 4px; width: 0;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hero-hl.drawn::after { width: 100%; }
+
+    /* ─── MOST POPULAR CARD GLOW ─── */
+    @keyframes card-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0,102,255,0);     border-color: rgba(0,102,255,.5); }
+      50%      { box-shadow: 0 0 24px 4px rgba(0,102,255,.18); border-color: rgba(0,102,255,.9); }
+    }
+    .offer-paid { animation: card-glow 3.5s ease-in-out infinite; }
+    .offer-paid:hover { animation: none; }
+
+    /* ─── SHIELD BOUNCE-IN ─── */
+    .g-icon {
+      display: block;
+      transform: scale(0) rotate(-15deg);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .g-icon.popped { transform: scale(1) rotate(0deg); }
+
+    /* ─── CHECK POP ─── */
+    @keyframes check-pop {
+      from { transform: scale(0) rotate(-20deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+    }
+    .who-item .ck, .o-list li .ck {
+      display: inline-block;
+      transform: scale(0);
+      opacity: 0;
+    }
+    .ck-anim { animation: check-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    /* ─── SECONDARY BUTTON ─── */
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'Inter', sans-serif; font-weight: 700;
+      font-size: 15px; padding: 13px 28px; border-radius: 8px;
+      text-decoration: none; border: 1px solid rgba(232,240,255,.22);
+      background: transparent; color: rgba(232,240,255,.75);
+      cursor: pointer; transition: border-color .2s, background .2s, color .2s;
+    }
+    .btn-secondary:hover { border-color: rgba(232,240,255,.5); background: rgba(255,255,255,.06); color: var(--white); }
+    .cta-btns { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .cta-or { font-size: 11px; color: rgba(255,255,255,.28); letter-spacing: 2px; text-transform: uppercase; }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      .nav { padding: 0 16px; height: 58px; }
+      .nav-logo { width: 170px; height: 32px; }
+
+      .hero { padding: 64px 20px 72px; }
+      .hero h1 { font-size: 36px; letter-spacing: -.5px; }
+      .hero-sub { font-size: 17px; }
+      .btn-hero { font-size: 16px; padding: 15px 32px; }
+
+      .stats { flex-direction: column; }
+      .stat { padding: 20px 16px; border-left: none !important; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+
+      .testimonial-text { font-size: 19px; }
+      .testimonial-meta { flex-wrap: wrap; }
+      .result-badge { margin-left: 0; }
+
+      .steps { grid-template-columns: 1fr; gap: 16px; }
+      .step-arr { display: none; }
+
+      .offer-cards { grid-template-columns: 1fr; }
+      .offer-card { padding: 28px 22px; }
+      .offer-section .sec-h2 { font-size: 28px; }
+
+      .who-grid { grid-template-columns: 1fr; }
+
+      .cta-section { padding: 72px 20px 64px; }
+      .cta-section h2 { font-size: 34px; }
+      .btn-cta { font-size: 16px; padding: 16px 36px; }
+
+      .sw { padding: 64px 20px; }
+      .sec-h2 { font-size: 26px; }
+
+      .footer-inner { flex-direction: column; align-items: center; padding: 24px 20px; text-align: center; }
+      .footer-right { align-items: center; }
+      .guarantee-box { padding: 24px 20px; }
+      .btn-secondary { font-size: 14px; padding: 11px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <!-- ─── NAV ─── -->
+  <nav class="nav" id="nav">
+    <a href="#">
+      <img class="nav-logo" src="./Logo/logo_light-removebg.png" alt="ScaleCraft Agency">
+    </a>
+    <a href="#cta" class="btn btn-nav">Book a call</a>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="particles" aria-hidden="true">
+      <span class="particle"></span><span class="particle"></span><span class="particle"></span>
+      <span class="particle"></span><span class="particle"></span><span class="particle"></span>
+      <span class="particle"></span><span class="particle"></span>
+    </div>
+    <div class="fu">
+      <div class="urgency-chip">3 client spots open this month</div>
+    </div>
+    <div class="fu d1">
+      <p class="eyebrow">HVAC Companies · US &amp; Canada</p>
+      <h1>10 Booked Appointments.<br>30 Days. <span class="hero-hl" id="heroHl">Guaranteed.</span></h1>
+    </div>
+    <div class="fu d2">
+      <p class="hero-sub">We set up the full system — ads, instant follow-up, calendar booking. You just show up to the jobs.</p>
+    </div>
+    <div class="fu d3">
+      <a href="#cta" class="btn btn-hero">Book your free 15-min call →</a>
+      <p class="hero-trust">No retainer until you see results. No fluff. No contracts.</p>
+    </div>
+  </section>
+
+  <!-- ─── MARKET FACT STRIP ─── -->
+  <div class="result-strip">
+    <p>
+      <span class="tag">Industry data</span>
+      HVAC leads contacted within <strong>1 minute</strong> are <strong>21× more likely to book</strong> than those contacted after 30 minutes.
+    </p>
+  </div>
+
+  <!-- ─── SOCIAL PROOF BAR ─── -->
+  <section class="social-proof">
+    <div class="stats">
+      <div class="stat fu">
+        <div class="stat-number" data-count="9200" data-prefix="" data-suffix="+">9,200+</div>
+        <div class="stat-label">HVAC businesses in Texas alone</div>
+      </div>
+      <div class="stat fu d1">
+        <div class="stat-number" data-count="11.4" data-prefix="$" data-suffix="B" data-decimals="1">$11.4B</div>
+        <div class="stat-label">Texas HVAC market size</div>
+      </div>
+      <div class="stat fu d2">
+        <div class="stat-number" data-count="70" data-prefix="" data-suffix="%">70%</div>
+        <div class="stat-label">Fail in year 1 — they need a system</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─── -->
+  <section>
+    <div class="sw">
+      <span class="sec-label fu">How it works</span>
+      <h2 class="sec-h2 fu d1">One system. Runs 24/7.<br>You just answer the calls.</h2>
+      <div class="steps">
+        <div class="step-card fu">
+          <div class="step-num">1</div>
+          <div class="step-title">Lead comes in</div>
+          <div class="step-body">Someone searches "AC repair near me" and clicks your Google ad. They call or fill in a form.</div>
+        </div>
+        <div class="step-arr fu d1">→</div>
+        <div class="step-card fu d1">
+          <div class="step-num">2</div>
+          <div class="step-title">We respond in seconds</div>
+          <div class="step-body">Our system texts them back instantly — day or night. Qualifies the job, confirms the area, books the slot.</div>
+        </div>
+        <div class="step-arr fu d2">→</div>
+        <div class="step-card fu d2">
+          <div class="step-num">3</div>
+          <div class="step-title">Appointment confirmed</div>
+          <div class="step-body">A real booked job lands on your calendar. Reminder goes out automatically. You show up.</div>
+        </div>
+      </div>
+      <div class="callout-bar fu">
+        Most HVAC companies take <strong>30+ minutes</strong> to respond.
+        We respond in <strong>under 60 seconds</strong> — that's why leads book with you instead of the competitor.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── THE OFFER ─── -->
+  <section class="offer-section">
+    <div class="offer-inner">
+      <span class="sec-label fu">The offer</span>
+      <h2 class="sec-h2 fu d1">Start free. Pay only when<br>the system is running.</h2>
+      <div class="offer-cards">
+
+        <div class="offer-card offer-free fu">
+          <div class="o-price o-price-dark">Free</div>
+          <div class="o-sub o-sub-muted">You cover ad spend only</div>
+          <ul class="o-list o-list-dark">
+            <li><span class="ck">✓</span> Full system built and live in week 1</li>
+            <li><span class="ck">✓</span> Instant follow-up running 24/7</li>
+            <li><span class="ck">✓</span> Booked appointments land on your calendar</li>
+            <li><span class="ck">✓</span> You get the results — we get the case study</li>
+          </ul>
+        </div>
+
+        <div class="offer-card offer-paid fu d1">
+          <div class="card-badge">Most popular</div>
+          <div class="o-price o-price-light">$1,500<span class="o-mo o-mo-light">/mo</span></div>
+          <div class="o-sub o-sub-ice">+ $500 one-time setup</div>
+          <ul class="o-list o-list-light">
+            <li><span class="ck ck-light">✓</span> 10 booked appointments in 30 days</li>
+            <li><span class="ck ck-light">✓</span> Billing pauses if we miss — not a refund, a pause</li>
+            <li><span class="ck ck-light">✓</span> Full pipeline: ads → follow-up → booking → reminders</li>
+            <li><span class="ck ck-light">✓</span> Monthly performance report</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="guarantee-box fu">
+        <div class="g-icon" id="shieldIcon">🛡</div>
+        <h3>Miss the number? We pause billing.</h3>
+        <p>If we don't hit 10 booked appointments in your first 30 days, we stop charging until we do. Not a refund. A pause. We don't get paid for work we didn't deliver.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHO IT'S FOR ─── -->
+  <section>
+    <div class="sw">
+      <span class="sec-label fu">Who it's for</span>
+      <h2 class="sec-h2 fu d1">You're the right fit if...</h2>
+      <div class="who-grid">
+        <div class="who-item fu">   <span class="ck">✓</span> You run an HVAC company in the US or Canada</div>
+        <div class="who-item fu d1"><span class="ck">✓</span> You're missing calls or responding too slowly</div>
+        <div class="who-item fu d2"><span class="ck">✓</span> You're running ads but not getting consistent bookings</div>
+        <div class="who-item fu">   <span class="ck">✓</span> You rely on referrals and want a second engine</div>
+        <div class="who-item fu d1"><span class="ck">✓</span> You have $1,200–$2,400/mo for ad spend</div>
+        <div class="who-item fu d2"><span class="ck">✓</span> You want booked jobs — not a retainer</div>
+      </div>
+      <div class="not-for fu">
+        <strong>Not for you if:</strong> you want social media management, SEO, branding, or a retainer. We do one thing: get your phone ringing with booked jobs.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section class="cta-section" id="cta">
+    <div class="fu">
+      <h2>Ready to fill your calendar?</h2>
+      <p class="cta-sub">15 minutes. We'll tell you if it's a fit and exactly how the system would work for your area.</p>
+      <p class="scarcity">⚡ We only take 3 new clients per month</p>
+      <div class="cta-btns">
+        <a href="https://cal.com/scale-craft/15min" class="btn btn-cta">Book your free 15-min call →</a>
+        <span class="cta-or">or</span>
+        <a href="https://cal.com/scale-craft/45min" class="btn btn-secondary">See the full system — 45-min walkthrough</a>
+      </div>
+      <p class="reassurances">No setup cost on pilot &nbsp;·&nbsp; You own the ad account &nbsp;·&nbsp; Cancel anytime</p>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-inner">
+      <a href="#">
+        <img src="./Logo/logo_dark-removebg.png" alt="ScaleCraft Agency" class="footer-logo">
+      </a>
+      <p class="footer-copy">© 2026 ScaleCraft Agency. All rights reserved.</p>
+      <!--
+      <div class="footer-right">
+        <a href="https://scalecraftagency.com" class="footer-domain">scalecraftagency.com</a>
+        <span class="footer-credit">Built by <a href="#">IOX Solutions</a></span>
+      </div>
+      -->
+    </div>
+  </footer>
+
+  <script>
+    // CountUp animation for stat numbers
+    function animateCount(el) {
+      const target = parseFloat(el.dataset.count);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const dec    = el.dataset.decimals ? parseInt(el.dataset.decimals) : 0;
+      const dur    = 1800, start = performance.now();
+      (function tick(now) {
+        const p    = Math.min((now - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const val  = target * ease;
+        el.textContent = prefix + (dec ? val.toFixed(dec) : Math.floor(val).toLocaleString()) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      })(start);
+    }
+    const cntObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); cntObs.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(el => cntObs.observe(el));
+
+    // Scroll progress bar
+    const scrollBar = document.getElementById('scrollBar');
+    function updateScrollBar() {
+      const total = document.body.scrollHeight - window.innerHeight;
+      scrollBar.style.width = ((window.scrollY / total) * 100).toFixed(1) + '%';
+    }
+
+    // Nav shadow on scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+      updateScrollBar();
+    }, { passive: true });
+
+    // Hero headline underline sweep — triggers after fade-in completes
+    setTimeout(() => {
+      const hl = document.getElementById('heroHl');
+      if (hl) hl.classList.add('drawn');
+    }, 1000);
+
+    // Shield guarantee bounce-in
+    const shieldObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('popped'), 100);
+          shieldObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    const shieldEl = document.getElementById('shieldIcon');
+    if (shieldEl) shieldObs.observe(shieldEl);
+
+    // Staggered check-pop for who-grid and offer lists
+    const ckObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const cks = e.target.querySelectorAll('.ck');
+          cks.forEach((ck, i) => {
+            setTimeout(() => ck.classList.add('ck-anim'), i * 70);
+          });
+          ckObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.who-grid, .o-list').forEach(el => ckObs.observe(el));
+
+    // Fade-up on scroll
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
