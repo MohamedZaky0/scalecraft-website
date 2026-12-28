@@ -117,7 +117,7 @@ export const it = {
     ],
   },
   final: { h2: 'Cosa ti sta rallentando?', body: 'Raccontacelo in una call gratuita di 15 minuti. Ti diremo da dove conviene cominciare, anche se poi non lavoreremo insieme.', or: 'Oppure scrivi a' },
-  footer: { legal: 'IOX Solutions LTD, società registrata nel Regno Unito, n. 14867413' },
+  footer: { legal: 'ScaleCraft è gestita da IOX Solutions LTD, società registrata nel Regno Unito, n. 14867413' },
 };
 
 export const en = {
@@ -230,5 +230,5 @@ export const en = {
     ],
   },
   final: { h2: 'What is slowing you down?', body: 'Tell us on a free 15-minute call. We will tell you where to start, even if we never work together.', or: 'Or write to' },
-  footer: { legal: 'IOX Solutions LTD, registered in the UK, company no. 14867413' },
+  footer: { legal: 'ScaleCraft is operated under IOX Solutions LTD, registered in the UK, company no. 14867413' },
 };
