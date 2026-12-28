@@ -1,4 +1,4 @@
-import { SITE, CAL, EMAIL, IOX } from './content.mjs';
+import { SITE, CAL, EMAIL, PHONE, IOX } from './content.mjs';
 
 const esc = (s) => s.replace(/&(?!nbsp;)/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 /* the ScaleCraft mark: three rising bars and the arrow, redrawn from Logo/logo_light.png */
@@ -17,7 +17,7 @@ export function page(content) {
         <a href="${t.lang === 'it' ? 'en/' : './'}" hreflang="en" lang="en" aria-label="English"${t.lang === 'en' ? ' aria-current="true"' : ''}>EN</a>
       </div>`;
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'Organization', name: 'ScaleCraft', url: SITE + '/', logo: SITE + '/assets/logo.svg', parentOrganization: { '@type': 'Organization', name: 'IOX Solutions LTD', url: IOX } },
+    { '@context': 'https://schema.org', '@type': 'Organization', name: 'ScaleCraft', url: SITE + '/', logo: SITE + '/assets/logo.svg', email: EMAIL, telephone: PHONE.replace(/ /g, ''), parentOrganization: { '@type': 'Organization', name: 'IOX Solutions LTD', url: IOX } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: t.lang, mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ];
   const work = (w, i) => `<article class="job job-${i + 1} rise">
@@ -177,7 +177,7 @@ export function page(content) {
       <h2>${t.final.h2}</h2>
       <p>${t.final.body}</p>
       ${book(t.cta, 'btn btn-w')}
-      <p class="mail">${t.final.or} <a href="mailto:${EMAIL}">${EMAIL}</a></p>
+      <p class="mail">${t.final.or} <a href="mailto:${EMAIL}">${EMAIL}</a><br>${t.lang === 'it' ? 'Telefono' : 'Phone'} <a href="tel:${PHONE.replace(/ /g, '')}">${PHONE}</a></p>
     </div>
     ${mark('mark-big')}
   </section>
@@ -187,6 +187,7 @@ export function page(content) {
   <div class="wrap">
     <a class="logo" href="./" aria-label="${t.home}">${mark()}<span>ScaleCraft</span></a>
     ${langs}
+    <p class="reach"><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="tel:${PHONE.replace(/ /g, '')}">${PHONE}</a></p>
     <p><a href="${IOX}" target="_blank" rel="noopener">${t.footer.iox}</a><br>${t.footer.legal}</p>
   </div>
 </footer>

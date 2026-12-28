@@ -4,7 +4,8 @@
 /* the live address: change it to https://scalecraftagency.com once that domain points here, then run node build.mjs */
 export const SITE = 'https://scalecraft-website-sepia.vercel.app';
 export const CAL = 'https://cal.com/scale-craft/15min';
-export const EMAIL = 'ioxsolutionsltd@gmail.com';
+export const EMAIL = 'scalecrafta@gmail.com';
+export const PHONE = '+39 349 193 0243';
 export const IOX = 'https://www.ioxsolutions.org/';
 
 export const it = {
