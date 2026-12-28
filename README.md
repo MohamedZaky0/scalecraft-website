@@ -1,89 +1,37 @@
-# ScaleCraft Agency — Landing Page
+# ScaleCraft website
 
-Single-page landing site for **ScaleCraft Agency**, an HVAC lead generation service.  
-Built by [IOX Solutions](https://github.com/MohamedZaky0).
+Bilingual site for ScaleCraft, an IOX Solutions company: custom software, AI automation and marketing.
+Italian is the main language (`/`), English is at `/en/`.
 
----
+## Edit
 
-## Pages
+| To change | Edit | Then run |
+|---|---|---|
+| Any text, link or email | `src/content.mjs` | `node build.mjs` |
+| Page structure | `src/template.mjs` | `node build.mjs` |
+| Styles, small interactions | `assets/site.css`, `assets/site.js` | nothing |
+| The 3D logo scenes | `src/stage.js` | `npm install`, then `npm run stage` |
 
-| File | Purpose |
-|---|---|
-| `index.html` | Main landing page |
-| `thank-you.html` | Post-booking confirmation page (shown after Cal.com redirect) |
+`index.html` and `en/index.html` are generated. Do not edit them by hand.
 
----
+## Preview
 
-## Stack
+The 3D scenes need a web server (opening the file directly shows the version without 3D):
 
-- Pure HTML + CSS + vanilla JS — zero dependencies, zero build step
-- **Fonts:** Inter (700, 900) + Space Grotesk (400, 500) via Google Fonts
-- **Icons:** Inline SVG only
-- **Deployment:** Vercel static (drop-in, no config needed)
+    npx serve .
 
----
+## Deploy
 
-## Booking Links
+Vercel publishes the `main` branch automatically. The built files are committed, so run `node build.mjs` before pushing.
+Live at `https://scalecraft-website-sepia.vercel.app`. When `scalecraftagency.com` points here, change `SITE` in `src/content.mjs` and rebuild.
 
-| Event | URL |
-|---|---|
-| 15-min discovery call | `https://cal.com/scale-craft/15min` |
-| 45-min full walkthrough | `https://cal.com/scale-craft/45min` |
+## Booking
 
-To redirect to `thank-you.html` after booking:  
-Cal.com → Event → **Advanced** → **Redirect on booking** → set URL to `https://yourdomain.com/thank-you.html`
+Every button goes to `https://cal.com/scale-craft/15min`.
+In Cal.com, set Event > Advanced > Redirect on booking to `https://scalecraft-website-sepia.vercel.app/thank-you.html` (Italian and English on one page).
 
----
+## Notes
 
-## Logo Files
-
-All logos live in `Logo/`. Use the `-removebg` variants in the HTML (transparent background).
-
-| File | Used in |
-|---|---|
-| `logo_light-removebg.png` | Nav bar (white background) |
-| `logo_dark-removebg.png` | Footer (dark background) |
-| `logo_acsent-removebg.png` | Email headers, social posts |
-
----
-
-## Brand Tokens
-
-```css
---navy:   #1A1A2E   /* primary background */
---accent: #0066FF   /* electric blue — CTAs, highlights */
---ice:    #E8F0FF   /* light blue — subheadings on dark */
---slate:  #0A0A14   /* darkest — footer, thank-you bg */
---green:  #00B87A   /* success / guarantee */
-```
-
----
-
-## Animations
-
-- Scroll progress bar (top of viewport)
-- Fade-up on scroll for all sections
-- Floating particles in hero
-- "Guaranteed." underline sweep on load
-- CountUp on stat numbers
-- Shimmer sweep on CTA button
-- Pulsing ring on hero button
-- Most Popular card glow pulse
-- Shield bounce-in on guarantee box
-- Staggered check-pop on ✓ lists
-- Card hover lift on step + offer cards
-
----
-
-## Deploy to Vercel
-
-1. Go to [vercel.com/new](https://vercel.com/new)
-2. Import `MohamedZaky0/scalecraft-website`
-3. Framework preset: **Other**
-4. Click **Deploy** — no build command, no output directory needed
-
----
-
-## Local Preview
-
-Just open `index.html` in a browser — no server required.
+- With reduced motion, no WebGL2 or no JavaScript, the scenes become normal sections and all text stays visible.
+- The Inter font is self-hosted. The site sets no cookies and loads nothing from other domains.
+- Product screens in `assets/img` come from ioxsolutions.org and show sample data.

@@ -1,0 +1,13 @@
+{
+  "name": "scalecraft-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "stage": "esbuild src/stage.js --bundle --minify --format=esm --outfile=assets/stage.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
