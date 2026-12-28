@@ -1,12 +1,11 @@
 /* All website copy. Italian is the main language (served at /), English is at /en/.
-   Facts about systems and numbers come from the IOX Solutions site. Do not add claims that are not true. */
+   The system pages live in src/systems.mjs. Do not add claims that are not true. */
 
 /* the live address: change it to https://scalecraftagency.com once that domain points here, then run node build.mjs */
 export const SITE = 'https://scalecraft-website-sepia.vercel.app';
 export const CAL = 'https://cal.com/scale-craft/15min';
 export const EMAIL = 'scalecrafta@gmail.com';
 export const PHONE = '+39 349 193 0243';
-export const IOX = 'https://www.ioxsolutions.org/';
 
 export const it = {
   lang: 'it', path: '/', root: '', ogLocale: 'it_IT',
@@ -68,18 +67,18 @@ export const it = {
   },
   work: {
     h2: 'Sistemi che abbiamo costruito.',
-    sub: 'ScaleCraft fa parte di IOX Solutions, e questi sistemi vengono da lì. Alcuni sono in uso, altri sono ancora in lavorazione. Lo trovi scritto accanto a ognuno.',
+    sub: 'Ognuno è nato per rispondere a una domanda precisa. Alcuni sono in uso, altri sono ancora in lavorazione: lo trovi scritto accanto.',
     cap: 'Schermate dei prodotti, con dati di esempio',
     items: [
-      { img: 'clinirise', w: 1504, h: 954, name: 'CliniRise', status: 'In uso', tone: 'live', href: 'systems/clinirise/', text: 'Tutta la clinica in un sistema: prenotazioni, medici, magazzino, stipendi e margini per ogni medico. Lo usa ogni giorno una clinica con due sedi.' },
-      { img: 'lead-engine', w: 1504, h: 890, name: 'Lead Engine', status: 'Costruito', tone: 'built', href: 'systems/lead-engine/', text: 'Trova aziende locali, le analizza e assegna un punteggio con regole fisse.', from: 'circa 1 ora', to: 'circa 1 minuto', what: 'per studiare e valutare un contatto' },
-      { img: 'fluenta', w: 1504, h: 1052, name: 'Fluenta', status: 'Costruito', tone: 'built', href: 'systems/fluenta/', text: 'Trasforma le pagine di un libro di testo in lezioni interattive, che l\'insegnante rivede.', from: 'circa 3 ore', to: 'circa 3 minuti', what: 'per preparare una lezione da rivedere' },
-      { img: 'ads', w: 1254, h: 1108, name: 'Ads Management', status: 'In uso', tone: 'live', href: 'automations/ads-management/', text: 'Controlla ogni inserzione, avvisa il team quando qualcosa non va e prepara il report prima che inizi la giornata.' },
+      { img: 'clinirise', w: 1504, h: 954, name: 'CliniRise', status: 'In uso', tone: 'live', key: 'clinirise', text: 'Tutta la clinica in un sistema: prenotazioni, medici, magazzino, stipendi e margini per ogni medico. Lo usa ogni giorno una clinica con due sedi.' },
+      { img: 'lead-engine', w: 1504, h: 890, name: 'Lead Engine', status: 'Costruito', tone: 'built', key: 'lead-engine', text: 'Trova aziende locali, le analizza e assegna un punteggio con regole fisse.', from: 'circa 1 ora', to: 'circa 1 minuto', what: 'per studiare e valutare un contatto' },
+      { img: 'fluenta', w: 1504, h: 1052, name: 'Fluenta', status: 'Costruito', tone: 'built', key: 'fluenta', text: 'Trasforma le pagine di un libro di testo in lezioni interattive, che l\'insegnante rivede.', from: 'circa 3 ore', to: 'circa 3 minuti', what: 'per preparare una lezione da rivedere' },
+      { img: 'ads', w: 1254, h: 1108, name: 'Ads Management', status: 'In uso', tone: 'live', key: 'ads', text: 'Controlla ogni inserzione, avvisa il team quando qualcosa non va e prepara il report prima che inizi la giornata.' },
     ],
     more: [
-      ['Simulatore prezzi', 'Mostra il profitto reale prima di fissare un prezzo', 'Consegnato a un cliente', 'live', 'systems/cod-pricing/'],
-      ['Elevate OS', 'Clienti, contenuti e risultati di un\'agenzia in un solo posto', 'In sviluppo', 'dev', 'systems/elevate-os/'],
-      ['EcomOS', 'Ti dice se vale la pena testare un prodotto', 'Prima versione', 'dev', 'systems/ecomos/'],
+      ['Simulatore prezzi', 'Mostra il profitto reale prima di fissare un prezzo', 'Consegnato a un cliente', 'live', 'pricing'],
+      ['Elevate OS', 'Clienti, contenuti e risultati di un\'agenzia in un solo posto', 'In sviluppo', 'dev', 'elevate'],
+      ['EcomOS', 'Ti dice se vale la pena testare un prodotto', 'Prima versione', 'dev', 'ecomos'],
     ],
   },
   method: {
@@ -103,7 +102,7 @@ export const it = {
   },
   founder: {
     h2: 'Quando prenoti, parli con me.',
-    body: 'Sono Mohamed Zaky, fondatore di IOX Solutions e di ScaleCraft. Costruisco per i clienti dal 2015, prima come ingegnere freelance e oggi con un team di sviluppatori e marketer. Usiamo i nostri sistemi anche per il nostro lavoro, quindi conviviamo con quello che facciamo.',
+    body: 'Sono Mohamed Zaky, fondatore di ScaleCraft. Costruisco per i clienti dal 2015, prima come ingegnere freelance e oggi con un team di sviluppatori e marketer. Usiamo i nostri sistemi anche per il nostro lavoro, quindi conviviamo con quello che facciamo.',
     facts: ['Laurea magistrale in AI e Automazione, Università di Siena', 'Oltre 10 anni di lavoro per i clienti', 'Più di 50 progetti di ingegneria consegnati'],
   },
   faq: {
@@ -118,7 +117,7 @@ export const it = {
     ],
   },
   final: { h2: 'Cosa ti sta rallentando?', body: 'Raccontacelo in una call gratuita di 15 minuti. Ti diremo da dove conviene cominciare, anche se poi non lavoreremo insieme.', or: 'Oppure scrivi a' },
-  footer: { iox: 'Un\'azienda IOX Solutions', legal: 'IOX Solutions LTD, società registrata nel Regno Unito, n. 14867413' },
+  footer: { legal: 'IOX Solutions LTD, società registrata nel Regno Unito, n. 14867413' },
 };
 
 export const en = {
@@ -181,18 +180,18 @@ export const en = {
   },
   work: {
     h2: 'Systems we have built.',
-    sub: 'ScaleCraft is part of IOX Solutions, and that is where these systems come from. Some are in use, others are still being built. You will find it written next to each one.',
+    sub: 'Each one was made to answer a specific question. Some are in use, others are still being built. You will find it written next to each one.',
     cap: 'Product screens, with sample data',
     items: [
-      { img: 'clinirise', w: 1504, h: 954, name: 'CliniRise', status: 'In use', tone: 'live', href: 'systems/clinirise/', text: 'The whole clinic in one system: bookings, doctors, stock, payroll and margins for each doctor. A two-branch clinic uses it every day.' },
-      { img: 'lead-engine', w: 1504, h: 890, name: 'Lead Engine', status: 'Built', tone: 'built', href: 'systems/lead-engine/', text: 'Finds local businesses, checks them and scores them with fixed rules.', from: 'about 1 hour', to: 'about 1 minute', what: 'to research and score one lead' },
-      { img: 'fluenta', w: 1504, h: 1052, name: 'Fluenta', status: 'Built', tone: 'built', href: 'systems/fluenta/', text: 'Turns textbook pages into interactive lessons, which a teacher reviews.', from: 'about 3 hours', to: 'about 3 minutes', what: 'to prepare a lesson for review' },
-      { img: 'ads', w: 1254, h: 1108, name: 'Ads Management', status: 'In use', tone: 'live', href: 'automations/ads-management/', text: 'Watches every ad, alerts the team when something is off and has the report ready before the day starts.' },
+      { img: 'clinirise', w: 1504, h: 954, name: 'CliniRise', status: 'In use', tone: 'live', key: 'clinirise', text: 'The whole clinic in one system: bookings, doctors, stock, payroll and margins for each doctor. A two-branch clinic uses it every day.' },
+      { img: 'lead-engine', w: 1504, h: 890, name: 'Lead Engine', status: 'Built', tone: 'built', key: 'lead-engine', text: 'Finds local businesses, checks them and scores them with fixed rules.', from: 'about 1 hour', to: 'about 1 minute', what: 'to research and score one lead' },
+      { img: 'fluenta', w: 1504, h: 1052, name: 'Fluenta', status: 'Built', tone: 'built', key: 'fluenta', text: 'Turns textbook pages into interactive lessons, which a teacher reviews.', from: 'about 3 hours', to: 'about 3 minutes', what: 'to prepare a lesson for review' },
+      { img: 'ads', w: 1254, h: 1108, name: 'Ads Management', status: 'In use', tone: 'live', key: 'ads', text: 'Watches every ad, alerts the team when something is off and has the report ready before the day starts.' },
     ],
     more: [
-      ['Pricing simulator', 'Shows the real profit before you set a price', 'Delivered to a client', 'live', 'systems/cod-pricing/'],
-      ['Elevate OS', 'An agency\'s clients, content and results in one place', 'In development', 'dev', 'systems/elevate-os/'],
-      ['EcomOS', 'Tells you if a product is worth testing', 'Early version', 'dev', 'systems/ecomos/'],
+      ['Pricing simulator', 'Shows the real profit before you set a price', 'Delivered to a client', 'live', 'pricing'],
+      ['Elevate OS', 'An agency\'s clients, content and results in one place', 'In development', 'dev', 'elevate'],
+      ['EcomOS', 'Tells you if a product is worth testing', 'Early version', 'dev', 'ecomos'],
     ],
   },
   method: {
@@ -216,7 +215,7 @@ export const en = {
   },
   founder: {
     h2: 'When you book, you talk to me.',
-    body: 'I\'m Mohamed Zaky, founder of IOX Solutions and ScaleCraft. I have been building for clients since 2015, first as a freelance engineer and now with a team of developers and marketers. We use our own systems for our own work too, so we live with what we make.',
+    body: 'I\'m Mohamed Zaky, founder of ScaleCraft. I have been building for clients since 2015, first as a freelance engineer and now with a team of developers and marketers. We use our own systems for our own work too, so we live with what we make.',
     facts: ['Master\'s degree in AI and Automation, University of Siena', 'Over 10 years building for clients', 'More than 50 engineering projects delivered'],
   },
   faq: {
@@ -231,5 +230,5 @@ export const en = {
     ],
   },
   final: { h2: 'What is slowing you down?', body: 'Tell us on a free 15-minute call. We will tell you where to start, even if we never work together.', or: 'Or write to' },
-  footer: { iox: 'An IOX Solutions company', legal: 'IOX Solutions LTD, registered in the UK, company no. 14867413' },
+  footer: { legal: 'IOX Solutions LTD, registered in the UK, company no. 14867413' },
 };

@@ -1,13 +1,14 @@
 # ScaleCraft website
 
-Bilingual site for ScaleCraft, an IOX Solutions company: custom software, AI automation and marketing.
+Bilingual site for ScaleCraft: custom software, AI automation and marketing.
 Italian is the main language (`/`), English is at `/en/`.
 
 ## Edit
 
 | To change | Edit | Then run |
 |---|---|---|
-| Any text, link or email | `src/content.mjs` | `node build.mjs` |
+| Home page text, links, email, phone | `src/content.mjs` | `node build.mjs` |
+| System pages (`/sistemi/...`, `/en/systems/...`) | `src/systems.mjs` | `node build.mjs` |
 | Page structure | `src/template.mjs` | `node build.mjs` |
 | Styles, small interactions | `assets/site.css`, `assets/site.js` | nothing |
 | The 3D logo scenes | `src/stage.js` | `npm install`, then `npm run stage` |
@@ -34,4 +35,4 @@ In Cal.com, set Event > Advanced > Redirect on booking to `https://scalecraft-we
 
 - With reduced motion, no WebGL2 or no JavaScript, the scenes become normal sections and all text stays visible.
 - The Inter font is self-hosted. The site sets no cookies and loads nothing from other domains.
-- Product screens in `assets/img` come from ioxsolutions.org and show sample data.
+- Product screens in `assets/img` are the systems' own screens, in English, with sample data.
