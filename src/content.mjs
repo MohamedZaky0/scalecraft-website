@@ -16,6 +16,7 @@ export const it = {
   nav: [['Servizi', '#servizi'], ['Lavori', '#lavori'], ['Metodo', '#metodo'], ['Domande', '#domande']],
   navCta: 'Prenota una call',
   cta: 'Prenota 15 minuti gratis',
+  wa: { label: 'Scrivici su WhatsApp', text: 'Ciao ScaleCraft, vorrei parlarvi di un progetto.' },
   hero: {
     h1a: 'Software su&nbsp;misura.', h1b: 'Crescita misurabile.',
     sub: 'Siti, app, automazioni con l\'AI e campagne, progettati e costruiti da un solo team. Ci spieghi il problema una volta. Noi lo portiamo dal primo schizzo al lancio, e poi continuiamo a migliorarlo.',
@@ -128,6 +129,7 @@ export const en = {
   nav: [['Services', '#servizi'], ['Work', '#lavori'], ['Method', '#metodo'], ['Questions', '#domande']],
   navCta: 'Book a call',
   cta: 'Book a free 15-minute call',
+  wa: { label: 'Message us on WhatsApp', text: 'Hi ScaleCraft, I would like to talk about a project.' },
   hero: {
     h1a: 'Software made to&nbsp;measure.', h1b: 'Growth you can&nbsp;measure.',
     sub: 'Websites, apps, AI automation and ads, designed and built by one team. You explain the problem once. We take it from the first sketch to launch, then keep improving it.',
